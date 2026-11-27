@@ -171,13 +171,18 @@ export function normalizePersonName(value) {
   return sanitizePersonName(value).replace(/\s+/g, '').toLocaleLowerCase()
 }
 
-/** Find an RSVP whose name matches after normalization (optional exclude id). */
-export function findRsvpByNormalizedName(rsvps, name, { excludeId } = {}) {
-  const key = normalizePersonName(name)
+/** Normalize email for duplicate checks (trim + lowercase). */
+export function normalizeEmail(value) {
+  return String(value || '').trim().toLowerCase()
+}
+
+/** Find an RSVP with the same email (optional exclude id for edits). */
+export function findRsvpByEmail(rsvps, email, { excludeId } = {}) {
+  const key = normalizeEmail(email)
   if (!key) return null
   return (
     (rsvps || []).find(
-      (r) => r.id !== excludeId && normalizePersonName(r.name) === key,
+      (r) => r.id !== excludeId && normalizeEmail(r.email) === key,
     ) || null
   )
 }

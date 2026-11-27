@@ -23,7 +23,7 @@ create table public.rsvps (
 );
 
 create index rsvps_created_at_idx on public.rsvps (created_at desc);
-create index rsvps_email_idx on public.rsvps (lower(email));
+create unique index rsvps_email_unique_idx on public.rsvps (lower(email));
 
 create table public.email_logs (
   id uuid primary key default gen_random_uuid(),

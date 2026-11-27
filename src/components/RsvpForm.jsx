@@ -17,7 +17,7 @@ import {
 import {
   DRINK_OPTIONS,
   STATUS_OPTIONS,
-  findRsvpByNormalizedName,
+  findRsvpByEmail,
   sanitizePersonName,
 } from '../lib/event'
 import { fireCelebration } from '../lib/confetti'
@@ -152,9 +152,12 @@ export default function RsvpForm({ myRsvp, rsvps = [], onSubmit }) {
       return
     }
 
-    const duplicateSelf = findRsvpByNormalizedName(rsvps, name, { excludeId: myRsvp?.id })
-    if (duplicateSelf) {
-      setError(`${duplicateSelf.name} already has an RSVP. Use the same device to edit it, or pick a different name.`)
+    // One RSVP per email (hosts included) — names can repeat, emails cannot.
+    const duplicateEmail = findRsvpByEmail(rsvps, email, { excludeId: myRsvp?.id })
+    if (duplicateEmail) {
+      setError(
+        'This email already has an RSVP. Open the invite on the same device to edit it, or use a different email.',
+      )
       return
     }
 
@@ -164,13 +167,6 @@ export default function RsvpForm({ myRsvp, rsvps = [], onSubmit }) {
       guestName = sanitizePersonName(form.guest_name)
       if (!guestName) {
         setError('Please enter the guest’s name using letters only (no commas or punctuation).')
-        return
-      }
-      const existingGuest = findRsvpByNormalizedName(rsvps, guestName, { excludeId: myRsvp?.id })
-      if (existingGuest) {
-        setError(
-          `${existingGuest.name} already RSVP’d on their own — no need to add them as your guest.`,
-        )
         return
       }
     }

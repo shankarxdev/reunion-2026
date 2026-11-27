@@ -160,6 +160,15 @@ export function useRsvps() {
 
       if (isDemo) {
         const list = loadDummy()
+        const emailKey = String(payload.email || '').trim().toLowerCase()
+        const taken = list.find(
+          (r) => r.id !== existingId && String(r.email || '').trim().toLowerCase() === emailKey,
+        )
+        if (taken) {
+          throw new Error(
+            'This email already has an RSVP. Open the invite on the same device to edit it, or use a different email.',
+          )
+        }
         const saved = existingId
           ? { ...list.find((r) => r.id === existingId), ...payload }
           : { ...payload, id: `demo-${Date.now()}`, created_at: new Date().toISOString() }
@@ -176,7 +185,14 @@ export function useRsvps() {
         ? supabase.from('rsvps').update(payload).eq('id', existingId)
         : supabase.from('rsvps').insert(payload)
       const { data, error: err } = await query.select().single()
-      if (err) throw err
+      if (err) {
+        if (err.code === '23505' || /rsvps_email_unique|duplicate key/i.test(err.message || '')) {
+          throw new Error(
+            'This email already has an RSVP. Open the invite on the same device to edit it, or use a different email.',
+          )
+        }
+        throw err
+      }
       if (!existingId) rememberId(data.id)
       await fetchRsvps()
       return data
