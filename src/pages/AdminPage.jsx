@@ -930,7 +930,7 @@ function AdminDashboard() {
                         </p>
                       )}
                       {r.message && (
-                        <p className="mt-1.5 line-clamp-2 border-l-2 border-gold/40 pl-2 text-xs italic text-cream/85">
+                        <p className="mt-1.5 select-text whitespace-pre-wrap break-words border-l-2 border-gold/40 pl-2 text-xs italic leading-relaxed text-cream/85">
                           {r.message}
                         </p>
                       )}
@@ -1004,9 +1004,9 @@ function AdminDashboard() {
                               <span className="text-mist/60">—</span>
                             )}
                           </td>
-                          <td className="max-w-[180px] px-2.5 py-1.5 text-cream/85">
+                          <td className="min-w-[220px] max-w-[320px] px-2.5 py-1.5 text-cream/85">
                             {r.message ? (
-                              <p className="line-clamp-2 leading-snug" title={r.message}>
+                              <p className="select-text whitespace-pre-wrap break-words leading-relaxed">
                                 {r.message}
                               </p>
                             ) : (
