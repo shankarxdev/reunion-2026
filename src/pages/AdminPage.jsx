@@ -925,12 +925,15 @@ function AdminDashboard() {
                         {formatWhen(r.created_at)}
                       </p>
                       {prefs.length > 0 && (
-                        <p className="mt-1.5 select-text whitespace-pre-wrap break-words text-[11px] leading-relaxed text-cream/75">
+                        <p className="mt-1.5 truncate text-[11px] text-cream/75" title={prefs.join(', ')}>
                           {prefs.join(' · ')}
                         </p>
                       )}
                       {r.message && (
-                        <p className="mt-1.5 select-text whitespace-pre-wrap break-words border-l-2 border-gold/40 pl-2 text-xs italic leading-relaxed text-cream/85">
+                        <p
+                          className="mt-1.5 line-clamp-2 border-l-2 border-gold/40 pl-2 text-xs italic text-cream/85"
+                          title={r.message}
+                        >
                           {r.message}
                         </p>
                       )}
@@ -995,18 +998,18 @@ function AdminDashboard() {
                             {r.guest_name || '—'}
                           </td>
                           <td className="px-2.5 py-1.5 tabular-nums text-cream/90">{headcountFor(r)}</td>
-                          <td className="min-w-[160px] max-w-[260px] px-2.5 py-1.5">
+                          <td className="max-w-[180px] px-2.5 py-1.5">
                             {prefs.length > 0 ? (
-                              <p className="select-text whitespace-pre-wrap break-words text-[11px] leading-relaxed text-cream/80">
+                              <p className="truncate text-[11px] leading-snug text-cream/80" title={prefs.join(', ')}>
                                 {prefs.join(' · ')}
                               </p>
                             ) : (
                               <span className="text-mist/60">—</span>
                             )}
                           </td>
-                          <td className="min-w-[220px] max-w-[320px] px-2.5 py-1.5 text-cream/85">
+                          <td className="max-w-[180px] px-2.5 py-1.5 text-cream/85">
                             {r.message ? (
-                              <p className="select-text whitespace-pre-wrap break-words leading-relaxed">
+                              <p className="line-clamp-2 leading-snug" title={r.message}>
                                 {r.message}
                               </p>
                             ) : (
