@@ -925,7 +925,7 @@ function AdminDashboard() {
                         {formatWhen(r.created_at)}
                       </p>
                       {prefs.length > 0 && (
-                        <p className="mt-1.5 truncate text-[11px] text-cream/75" title={prefs.join(', ')}>
+                        <p className="mt-1.5 select-text whitespace-pre-wrap break-words text-[11px] leading-relaxed text-cream/75">
                           {prefs.join(' · ')}
                         </p>
                       )}
@@ -995,9 +995,9 @@ function AdminDashboard() {
                             {r.guest_name || '—'}
                           </td>
                           <td className="px-2.5 py-1.5 tabular-nums text-cream/90">{headcountFor(r)}</td>
-                          <td className="max-w-[180px] px-2.5 py-1.5">
+                          <td className="min-w-[160px] max-w-[260px] px-2.5 py-1.5">
                             {prefs.length > 0 ? (
-                              <p className="truncate text-[11px] leading-snug text-cream/80" title={prefs.join(', ')}>
+                              <p className="select-text whitespace-pre-wrap break-words text-[11px] leading-relaxed text-cream/80">
                                 {prefs.join(' · ')}
                               </p>
                             ) : (
